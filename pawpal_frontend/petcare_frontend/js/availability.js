@@ -16,7 +16,8 @@ async function init() {
   await render(user);
   document.querySelector('#availability-form').addEventListener('submit', async (event) => {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const data = new FormData(form);
     const start = data.get('start_time');
     const end = data.get('end_time');
     if (new Date(end) <= new Date(start)) {
@@ -24,7 +25,7 @@ async function init() {
       return;
     }
     await addAvailability(user.id, { start_time: new Date(start).toISOString(), end_time: new Date(end).toISOString() });
-    event.currentTarget.reset();
+    form.reset();
     await render(user);
   });
   document.querySelector('#availability-list').addEventListener('click', async (event) => {
