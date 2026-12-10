@@ -37,6 +37,7 @@ export const ET = {
   'Invalid data': 'Vigased andmed',
   'Internal server error': 'Serveri sisemine viga',
   'Database error': 'Andmebaasi viga',
+  'Could not reach the login service. Please try again.': 'Sisselogimisteenusega ei saanud ühendust. Palun proovi uuesti.',
   'Record already exists': 'Selline kirje on juba olemas',
   'Referenced record does not exist': 'Viidatud kirjet ei ole olemas',
   'Overlaps an existing record': 'Kattub olemasoleva kirjega',
