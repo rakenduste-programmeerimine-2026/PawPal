@@ -22,9 +22,6 @@ h1 { margin: 10px 0; font-size: clamp(2.5rem, 7vw, 4.5rem); line-height: 1.02; }
 h1 span { color: var(--pp-accent); }
 .sub { color: var(--pp-text-muted); line-height: 1.6; }
 .frame, .card { border: 1px solid var(--pp-border); border-radius: var(--pp-radius); background: var(--pp-surface); }
-/* Browsers give <dialog> its own default text color (CanvasText), which
-   overrides the page's light theme color instead of inheriting it. */
-dialog { color: var(--pp-text); }
 .frame { padding: 14px; }
 .card { padding: 16px; }
 .search-frame { margin-bottom: 32px; }
@@ -43,10 +40,6 @@ input, select, textarea {
   color: var(--pp-text);
   padding: 12px;
   font: inherit;
-}
-input[type="checkbox"], input[type="radio"] {
-  width: auto;
-  padding: 0;
 }
 button {
   border: 0;

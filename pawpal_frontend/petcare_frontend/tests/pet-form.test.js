@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { validatePet, isValid } from '../js/validate.js';
+import { validatePet, isValid, ANIMAL_TYPES } from '../js/validate.js';
 
 /** A valid pet, so each test can vary exactly one field. */
 const validPet = {
@@ -41,14 +41,11 @@ describe('pet form — required fields', () => {
     expect(Object.keys(errors).sort()).toEqual(['animal_type', 'category_id', 'name']);
   });
 
-  it('accepts animal type as free text (species/breed, not the category list)', () => {
-    expect(validatePet({ ...validPet, animal_type: 'Labrador' })).toEqual({});
-    expect(validatePet({ ...validPet, animal_type: 'dragon' })).toEqual({});
-  });
-
-  it('rejects an animal type longer than 100 characters', () => {
-    expect(validatePet({ ...validPet, animal_type: 'a'.repeat(100) })).toEqual({});
-    expect(validatePet({ ...validPet, animal_type: 'a'.repeat(101) })).toHaveProperty('animal_type');
+  it('rejects an animal type outside the allowed set', () => {
+    expect(validatePet({ ...validPet, animal_type: 'dragon' })).toHaveProperty('animal_type');
+    for (const type of ANIMAL_TYPES) {
+      expect(validatePet({ ...validPet, animal_type: type })).toEqual({});
+    }
   });
 
   it('rejects a name longer than 60 characters', () => {

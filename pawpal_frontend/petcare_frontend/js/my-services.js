@@ -25,7 +25,6 @@ async function init() {
   document.querySelector('#new-service').addEventListener('click', () => {
     editingId = null;
     form.reset();
-    document.querySelector('#service-error').textContent = '';
     dialog.showModal();
   });
   document.querySelector('#cancel-service').addEventListener('click', () => dialog.close());
@@ -53,15 +52,8 @@ async function init() {
       max_animals: Number(data.get('max_animals')),
     };
     const categoryIds = data.getAll('category_ids');
-    const errorBox = document.querySelector('#service-error');
-    errorBox.textContent = '';
-    try {
-      if (!editingId) await createService(user.id, service, categoryIds);
-      else await updateService(editingId, service, categoryIds);
-    } catch (error) {
-      errorBox.textContent = error.message || 'Could not save the service.';
-      return;
-    }
+    if (!editingId) await createService(user.id, service, categoryIds);
+    else await updateService(editingId, service, categoryIds);
     dialog.close();
     await render();
   });

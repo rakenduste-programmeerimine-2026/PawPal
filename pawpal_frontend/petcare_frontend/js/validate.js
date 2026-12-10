@@ -11,6 +11,8 @@
  *   availability – provider_id, start_time, end_time (the slot a booking sits in)
  */
 
+export const ANIMAL_TYPES = ['dog', 'cat', 'bird', 'small_mammal', 'reptile', 'other'];
+
 /** Errors are returned as { field: message }. An empty object means valid. */
 
 function blank(v) {
@@ -34,13 +36,10 @@ export function validatePet(input = {}) {
     errors.name = 'Pet name must be 60 characters or fewer.';
   }
 
-  // Free text in the owner's own words ("hamster", "Labrador") — see
-  // server/src/modules/pets/pet.schema.js. Not restricted to the broad
-  // animal_categories list, which is the separate category_id field below.
   if (blank(input.animal_type)) {
     errors.animal_type = 'Animal type is required.';
-  } else if (String(input.animal_type).trim().length > 100) {
-    errors.animal_type = 'Animal type must be 100 characters or fewer.';
+  } else if (!ANIMAL_TYPES.includes(input.animal_type)) {
+    errors.animal_type = 'Choose a valid animal type.';
   }
 
   if (blank(input.category_id)) {
