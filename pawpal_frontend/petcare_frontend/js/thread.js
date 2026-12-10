@@ -24,10 +24,11 @@ async function init() {
   await render();
   document.querySelector('#message-form').addEventListener('submit', async (event) => {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const data = new FormData(form);
     const recipientId = booking.owner_id === user.id ? booking.provider_id : booking.owner_id;
     await sendMessage({ bookingId, senderId: user.id, recipientId, content: data.get('content') });
-    event.currentTarget.reset();
+    form.reset();
     await render();
   });
   if (booking.owner_id === user.id && booking.status === 'completed') {
@@ -40,10 +41,11 @@ async function init() {
       </form>`);
     document.querySelector('#review-form').addEventListener('submit', async (event) => {
       event.preventDefault();
-      const data = new FormData(event.currentTarget);
+      const form = event.currentTarget;
+      const data = new FormData(form);
       try {
         await createReview({ bookingId, reviewerId: user.id, rating: Number(data.get('rating')), comment: data.get('comment') });
-        event.currentTarget.innerHTML = '<p class="sub">Review submitted.</p>';
+        form.innerHTML = '<p class="sub">Review submitted.</p>';
       } catch (error) {
         document.querySelector('#review-error').textContent = error.message;
       }

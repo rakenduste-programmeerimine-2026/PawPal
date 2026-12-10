@@ -8,7 +8,9 @@ async function load() {
     const pets = await listPets(user.id);
     const host = document.querySelector('#pets');
     host.innerHTML = pets.map((pet) => `<article class="card"><h3>${pet.name}</h3><p class="sub">${pet.animal_type}</p><a href="/pages/pet-form.html?id=${pet.id}">Edit</a></article>`).join('');
-    document.querySelector('#pets-empty').hidden = pets.length > 0;
+    const empty = document.querySelector('#pets-empty');
+    empty.hidden = pets.length > 0;
+    empty.textContent = 'No pets yet.';
   } catch (error) {
     document.querySelector('#pets-empty').textContent = error.message;
   }
