@@ -47,3 +47,19 @@ Tested against the actual deployed Supabase project (`umvoijxuhqbzhapwrjim`) via
 | Another user's pets | Hidden (after fixing missing base grants) |
 
 A real, project-wide bug (missing base table grants) was found and fixed as a direct result of this manual verification — something the local PGlite test suite did not catch, since its stub environment grants blanket privileges by default. This confirms the value of testing against the live project in addition to the local test suite.
+
+## RPC function smoke test (live project)
+
+Called the new RPC functions directly against the live project via `POST /rest/v1/rpc/<function>`, using the same `token1` (owner) account.
+
+**`search_providers`** — called with `{"p_lat": 59.437, "p_lng": 24.7536, "p_radius_km": 50}`.
+**Result:** `200 OK`, returned the seeded Tallinn provider (Anna) with her services (`dog_walking`, `pet_sitting`), prices, durations, and accepted animal categories.
+**Verdict:** ✅ Pass.
+
+**`public_provider`** — called with `{"p_id": "33333333-3333-3333-3333-333333333333"}` (Anna's id).
+**Result:** `200 OK`, returned her bio and services.
+**Verdict:** ✅ Pass.
+
+**`create_booking`** — called directly as an authenticated client (not via the backend/service_role) with `{"p_owner": "<token1 user id>", "p_service": "bbbbbbbb-0000-0000-0000-000000000001", "p_start": "2026-12-20T10:00:00Z", "p_pet_ids": []}`.
+**Result:** `403 Forbidden`, `{"code":"42501","message":"permission denied for function create_booking"}`.
+**Verdict:** ✅ Pass — this is the *expected* result: `create_booking` must only be callable by the backend (`service_role`), never directly by a client, and this confirms that boundary holds on the live project, not just in the local test suite.
